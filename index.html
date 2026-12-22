@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaperLab | Past Papers, Timer, Flashcards &amp; Cheatsheets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="glow glow-1" aria-hidden="true"></div>
+  <div class="glow glow-2" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="mark">P</span>
+        <span>PaperLab</span>
+      </a>
+      <nav class="tabs" aria-label="Workspace modules">
+        <button class="tab active" data-tab="papers">Papers</button>
+        <button class="tab" data-tab="timer">Timer &amp; Scores</button>
+        <button class="tab" data-tab="flashcards">Flashcards</button>
+        <button class="tab" data-tab="cheatsheets">Cheatsheets</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="pill">All-in-One Student Workspace</span>
+        <h1>Practice papers, time exams, <span>lock in memory.</span></h1>
+        <p class="hero-sub">
+          Past papers, live exam timer with score tracking, active-recall flashcards, and formula sheets — built for Sri Lankan O/L &amp; A/L and global students.
+        </p>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi"><strong id="kpiScores">0</strong><span>Logged Scores</span></div>
+        <div class="kpi"><strong id="kpiAvg">--%</strong><span>Avg Accuracy</span></div>
+        <div class="kpi"><strong id="kpiCards">0</strong><span>Mastered Cards</span></div>
+      </div>
+    </section>
+
+    <!-- 1. PAPERS MODULE -->
+    <section id="panel-papers" class="panel active">
+      <div class="card-box controls">
+        <div class="pill-group" id="examPills">
+          <button class="chip active" data-exam="all">All</button>
+          <button class="chip" data-exam="A/L">A/L</button>
+          <button class="chip" data-exam="O/L">O/L</button>
+        </div>
+        <div class="inputs">
+          <select id="mediumFilter" aria-label="Medium filter">
+            <option value="all">All Mediums</option>
+            <option value="Tamil">Tamil</option>
+            <option value="Sinhala">Sinhala</option>
+            <option value="English">English</option>
+          </select>
+          <input id="paperSearch" type="search" placeholder="Search subject or year...">
+        </div>
+      </div>
+      <div id="papersGrid" class="grid"></div>
+    </section>
+
+    <!-- 2. TIMER & SCORE TRACKER MODULE -->
+    <section id="panel-timer" class="panel">
+      <div class="two-col">
+        <div class="card-box timer-box">
+          <span class="eyebrow">Timed Exam Mode</span>
+          <div id="timerDisplay" class="timer-readout">120:00</div>
+          <div class="preset-row">
+            <button class="chip" data-mins="25">25m Focus</button>
+            <button class="chip" data-mins="60">60m Paper</button>
+            <button class="chip active" data-mins="120">120m Exam</button>
+          </div>
+          <div class="btn-row">
+            <button id="timerToggle" class="btn primary">Start</button>
+            <button id="timerReset" class="btn ghost">Reset</button>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <span class="eyebrow">Score &amp; Mark Tracker</span>
+          <form id="scoreForm" class="stack">
+            <input id="scoreSubject" type="text" placeholder="Subject (e.g. Combined Maths 2024)" required>
+            <div class="row-2">
+              <input id="scoreGot" type="number" min="0" placeholder="Marks got" required>
+              <input id="scoreTotal" type="number" min="1" value="100" placeholder="Total" required>
+            </div>
+            <button class="btn primary" type="submit">Save Attempt</button>
+          </form>
+          <ul id="scoreHistory" class="history-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FLASHCARDS MODULE -->
+    <section id="panel-flashcards" class="panel">
+      <div class="card-box flash-stage">
+        <div class="flash-meta">
+          <span id="cardCounter">Card 1 / 1</span>
+          <span id="cardTopic" class="badge-soft">Maths</span>
+        </div>
+        <button id="flashcard" class="flashcard" type="button" aria-label="Flip flashcard">
+          <span id="cardSide" class="side-tag">FRONT</span>
+          <p id="cardText">Loading...</p>
+        </button>
+        <div class="btn-row">
+          <button id="prevCard" class="btn ghost" type="button">Previous</button>
+          <button id="markMastered" class="btn success" type="button">Mark Mastered</button>
+          <button id="nextCard" class="btn primary" type="button">Next</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CHEATSHEETS MODULE -->
+    <section id="panel-cheatsheets" class="panel">
+      <div id="cheatsGrid" class="grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p><strong>PaperLab</strong> (pastpapershub.work.gb) — Free core tools + Pro study packs ready to scale.</p>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
